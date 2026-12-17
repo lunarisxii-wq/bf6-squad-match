@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>BF6 Squad Match</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #12161c;
+      color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px 0;
+      box-sizing: border-box;
+    }
+    .card {
+      background-color: #1e242e;
+      padding: 32px;
+      border-radius: 12px;
+      width: 420px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      font-size: 22px;
+      margin-top: 0;
+      color: #4fc3f7;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #3a4556;
+      background-color: #12161c;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+    .btn-join {
+      background-color: #0288d1;
+      margin-top: 10px;
+    }
+    .btn-join:hover {
+      background-color: #039be5;
+    }
+    .btn-start {
+      background-color: #2e7d32;
+      margin-top: 8px;
+    }
+    .btn-start:hover {
+      background-color: #388e3c;
+    }
+    .btn-leave {
+      background-color: #d32f2f;
+      margin-top: 8px;
+    }
+    .btn-leave:hover {
+      background-color: #e53935;
+    }
+    .status {
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #12161c;
+      border-radius: 6px;
+      font-size: 14px;
+      text-align: left;
+      line-height: 1.6;
+    }
+    .last-match {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #90a4ae;
+      text-align: right;
+    }
+    .matched {
+      color: #69f0ae;
+      font-weight: bold;
+    }
+    .member-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+    .member-list li {
+      margin-bottom: 6px;
+    }
+    .id-badge {
+      color: #90caf9;
+      font-size: 13px;
+    }
+    .time-badge {
+      color: #ffd54f;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+    .btn-ready {
+      width: auto;
+      padding: 2px 8px;
+      margin-left: 6px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: 1px solid #546e7a;
+      background-color: #37474f;
+      color: #eceff1;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-ready.is-ready {
+      background-color: #2e7d32;
+      border-color: #69f0ae;
+      color: #ffffff;
+    }
+    .btn-ready:hover {
+      opacity: 0.85;
+    }
+    .quick-chat {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #3a4556;
+      text-align: left;
+    }
+    .quick-title {
+      font-size: 13px;
+      color: #b0bec5;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .quick-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn-quick {
+      padding: 8px;
+      font-size: 13px;
+      background-color: #37474f;
+      border: 1px solid #546e7a;
+      border-radius: 6px;
+      color: #eceff1;
+      font-weight: normal;
+    }
+    .btn-quick:hover {
+      background-color: #455a64;
+    }
+    .chat-log {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background-color: #12161c;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 44px;
+    }
+    .chat-name {
+      color: #4fc3f7;
+      font-weight: bold;
+    }
+    .chat-time {
+      color: #78909c;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+    .last-comment {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #90a4ae;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BF6 分隊マッチング</h1>
+    <input type="text" id="playerName" placeholder="プレイヤー名 (例: 渡邊)">
+    <input type="text" id="accountId" placeholder="アカウントID / EA ID (例: watanabe_bf6)">
+    <button class="btn-join" onclick="joinMatch()">マッチングに参加</button>
+    <button class="btn-start" onclick="startNow()">今の人数で出発する</button>
+    <button class="btn-leave" onclick="leaveMatch()">参加をキャンセル</button>
+
+    <div class="status" id="result">現在の待機人数を確認中...</div>
+    <div class="last-match" id="lastMatch">最終マッチング: まだありません</div>
+
+    <div class="quick-chat">
+      <div class="quick-title">クイック定型文</div>
+      <div class="quick-buttons">
+        <button class="btn-quick" onclick="sendQuickMessage('よろしくお願いします')">よろしくお願いします</button
