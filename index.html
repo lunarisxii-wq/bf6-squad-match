@@ -2,141 +2,209 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BF6 Squad Match</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #12161c;
       color: #f0f4f8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
       margin: 0;
-      padding: 20px 0;
-      box-sizing: border-box;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2c3543;
+    }
+    header h1 {
+      font-size: 24px;
+      margin: 0;
+      color: #4fc3f7;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #90a4ae;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
     .card {
       background-color: #1e242e;
-      padding: 32px;
+      padding: 24px;
       border-radius: 12px;
-      width: 420px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
     }
-    h1 {
-      font-size: 22px;
-      margin-top: 0;
-      color: #4fc3f7;
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 14px 0;
+      color: #b0bec5;
+      border-left: 4px solid #4fc3f7;
+      padding-left: 10px;
+    }
+    .matched-card {
+      border: 2px solid #69f0ae;
+      animation: glow 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 8px rgba(105, 240, 174, 0.3); }
+      to { box-shadow: 0 0 22px rgba(105, 240, 174, 0.75); }
     }
     input {
       width: 100%;
-      padding: 10px;
+      padding: 10px 12px;
       margin: 6px 0;
       border-radius: 6px;
       border: 1px solid #3a4556;
       background-color: #12161c;
       color: #fff;
-      box-sizing: border-box;
-      font-size: 15px;
+      font-size: 14px;
     }
     button {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: none;
       border-radius: 6px;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
-      color: white;
+      color: #fff;
+      transition: opacity 0.15s;
     }
-    .btn-join {
-      background-color: #0288d1;
-      margin-top: 10px;
+    button:hover {
+      opacity: 0.9;
     }
-    .btn-join:hover {
-      background-color: #039be5;
-    }
-    .btn-start {
-      background-color: #2e7d32;
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-top: 8px;
     }
-    .btn-start:hover {
-      background-color: #388e3c;
-    }
-    .btn-leave {
-      background-color: #d32f2f;
+    .btn-join { background-color: #0288d1; margin-top: 8px; }
+    .btn-start { background-color: #2e7d32; }
+    .btn-leave { background-color: #d32f2f; }
+    .btn-horn {
+      background-color: #f57c00;
       margin-top: 8px;
     }
-    .btn-leave:hover {
-      background-color: #e53935;
-    }
-    .status {
-      margin-top: 20px;
-      padding: 12px;
-      background-color: #12161c;
-      border-radius: 6px;
-      font-size: 14px;
-      text-align: left;
-      line-height: 1.6;
-    }
-    .last-match {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #90a4ae;
-      text-align: right;
-    }
-    .matched {
-      color: #69f0ae;
-      font-weight: bold;
-    }
-    .member-list {
-      margin: 6px 0 0 0;
-      padding-left: 18px;
-    }
-    .member-list li {
-      margin-bottom: 6px;
-    }
-    .id-badge {
-      color: #90caf9;
-      font-size: 13px;
-    }
-    .time-badge {
-      color: #ffd54f;
-      font-size: 13px;
-      margin-left: 4px;
-    }
-    .btn-ready {
+    .btn-small {
       width: auto;
-      padding: 2px 8px;
+      padding: 3px 8px;
       margin-left: 6px;
-      font-size: 12px;
+      font-size: 11px;
       border-radius: 4px;
       border: 1px solid #546e7a;
       background-color: #37474f;
       color: #eceff1;
       font-weight: bold;
-      cursor: pointer;
     }
-    .btn-ready.is-ready {
+    .btn-small.active {
       background-color: #2e7d32;
       border-color: #69f0ae;
-      color: #ffffff;
     }
-    .btn-ready:hover {
-      opacity: 0.85;
+    .btn-small.leader-active {
+      background-color: #f9a825;
+      border-color: #ffe082;
+      color: #12161c;
     }
-    .quick-chat {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #3a4556;
-      text-align: left;
+    .btn-copy {
+      width: auto;
+      padding: 2px 7px;
+      margin-left: 6px;
+      font-size: 11px;
+      border-radius: 4px;
+      background-color: #0288d1;
+      color: #fff;
     }
-    .quick-title {
-      font-size: 13px;
-      color: #b0bec5;
+    .status-box {
+      margin-top: 14px;
+      padding: 12px;
+      background-color: #12161c;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .member-list {
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+    }
+    .member-list li {
       margin-bottom: 8px;
+    }
+    .id-badge {
+      color: #90caf9;
+      font-size: 12px;
+    }
+    .time-badge {
+      color: #ffd54f;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+    .leader-badge {
+      display: inline-block;
+      background-color: #f9a825;
+      color: #12161c;
+      font-size: 11px;
       font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .meta-line {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #90a4ae;
+      text-align: right;
+    }
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-vote {
+      background-color: #37474f;
+      border: 1px solid #546e7a;
+      padding: 9px 6px;
+      font-size: 13px;
+    }
+    .btn-vote.selected {
+      background-color: #0288d1;
+      border-color: #81d4fa;
+    }
+    .btn-decide {
+      background-color: #7b1fa2;
+      margin-top: 10px;
+    }
+    .decided-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background-color: #263238;
+      border: 1px solid #69f0ae;
+      color: #69f0ae;
+      font-weight: bold;
+      text-align: center;
     }
     .quick-buttons {
       display: grid;
@@ -148,21 +216,16 @@
       font-size: 13px;
       background-color: #37474f;
       border: 1px solid #546e7a;
-      border-radius: 6px;
-      color: #eceff1;
       font-weight: normal;
     }
-    .btn-quick:hover {
-      background-color: #455a64;
-    }
     .chat-log {
-      margin-top: 10px;
-      padding: 8px 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
       background-color: #12161c;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
-      line-height: 1.5;
-      min-height: 44px;
+      line-height: 1.6;
+      min-height: 80px;
     }
     .chat-name {
       color: #4fc3f7;
@@ -173,27 +236,390 @@
       font-size: 11px;
       margin-left: 6px;
     }
-    .last-comment {
-      margin-top: 6px;
+    .history-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cfd8dc;
+      line-height: 1.7;
+    }
+    .notice {
+      color: #ffcc80;
       font-size: 12px;
-      color: #90a4ae;
-      text-align: right;
+      margin-top: 6px;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>BF6 分隊マッチング</h1>
-    <input type="text" id="playerName" placeholder="プレイヤー名 (例: 渡邊)">
-    <input type="text" id="accountId" placeholder="アカウントID / EA ID (例: watanabe_bf6)">
-    <button class="btn-join" onclick="joinMatch()">マッチングに参加</button>
-    <button class="btn-start" onclick="startNow()">今の人数で出発する</button>
-    <button class="btn-leave" onclick="leaveMatch()">参加をキャンセル</button>
+  <div class="container">
+    <header>
+      <div>
+        <h1>BF6 分隊マッチング</h1>
+        <div class="subtitle">PC向けリアルタイム分隊募集・モード投票・通知ツール</div>
+      </div>
+      <div class="subtitle" id="lastMatch">最終マッチング: まだありません</div>
+    </header>
 
-    <div class="status" id="result">現在の待機人数を確認中...</div>
-    <div class="last-match" id="lastMatch">最終マッチング: まだありません</div>
+    <div class="grid">
+      <!-- 左カラム：参加操作・待機列・過去履歴 -->
+      <div>
+        <div class="card">
+          <h2>マッチング操作</h2>
+          <input type="text" id="playerName" placeholder="プレイヤー名 (例: 渡邊)">
+          <input type="text" id="accountId" placeholder="Steamフレンドコード / EA ID (例: 123456789)">
+          <button class="btn-join" onclick="joinMatch()">マッチングに参加</button>
+          <div class="btn-row">
+            <button class="btn-start" onclick="startNow()">今の人数で出発する</button>
+            <button class="btn-leave" onclick="leaveMatch()">参加をキャンセル</button>
+          </div>
+          <button class="btn-horn" onclick="ringHorn()">📢 クラクションを鳴らす（全員に通知）</button>
+          <div class="notice" id="notice"></div>
 
-    <div class="quick-chat">
-      <div class="quick-title">クイック定型文</div>
-      <div class="quick-buttons">
-        <button class="btn-quick" onclick="sendQuickMessage('よろしくお願いします')">よろしくお願いします</button
+          <div class="status-box" id="result">現在の待機人数を確認中...</div>
+        </div>
+
+        <div class="card">
+          <h2>過去10回のマッチング履歴（ID非公開）</h2>
+          <ul class="history-list" id="historyList">
+            <li>まだ履歴はありません</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 右カラム：成立結果・モード投票・クイックチャット -->
+      <div>
+        <div class="card" id="matchCard">
+          <h2>最新のマッチング結果 / モード多数決</h2>
+          <div id="matchResultArea">まだマッチングは成立していません。人数が揃うか「今の人数で出発する」を押してください。</div>
+        </div>
+
+        <div class="card">
+          <h2>クイック定型文チャット</h2>
+          <div class="quick-buttons">
+            <button class="btn-quick" onclick="sendQuickMessage('よろしくお願いします')">よろしくお願いします</button>
+            <button class="btn-quick" onclick="sendQuickMessage('まだ待ちますか？')">まだ待ちますか？</button>
+            <button class="btn-quick" onclick="sendQuickMessage('もう少し待ちましょう！')">もう少し待ちましょう！</button>
+            <button class="btn-quick" onclick="sendQuickMessage('ok')">ok</button>
+            <button class="btn-quick" onclick="sendQuickMessage('ちょっと待って！')">ちょっと待って！</button>
+            <button class="btn-quick" onclick="sendQuickMessage('いつでもいいよ！')">いつでもいいよ！</button>
+          </div>
+          <div class="chat-log" id="chatLog">まだメッセージはありません</div>
+          <div class="meta-line" id="lastComment">最終コメント: まだありません</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let prevHornAt = 0;
+    let prevMatchId = null;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playBeep(freq, duration, type = "sine") {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playHornSound() {
+      playBeep(440, 0.25, "sawtooth");
+      setTimeout(() => playBeep(440, 0.35, "sawtooth"), 220);
+    }
+
+    function playMatchSound() {
+      playBeep(523, 0.15, "triangle");
+      setTimeout(() => playBeep(659, 0.15, "triangle"), 140);
+      setTimeout(() => playBeep(784, 0.3, "triangle"), 280);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatRelativeTime(unixSec) {
+      if (!unixSec) return "まだありません";
+      const diff = Math.max(0, Math.floor(Date.now() / 1000 - unixSec));
+      if (diff < 60) return `${diff}秒前`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}分前`;
+      return `${Math.floor(diff / 3600)}時間前`;
+    }
+
+    function formatClock(unixSec) {
+      const d = new Date(unixSec * 1000);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function saveInputs() {
+      const name = document.getElementById("playerName").value.trim();
+      const id = document.getElementById("accountId").value.trim();
+      localStorage.setItem("bf6_name", name);
+      localStorage.setItem("bf6_id", id);
+    }
+
+    function loadInputs() {
+      const name = localStorage.getItem("bf6_name");
+      const id = localStorage.getItem("bf6_id");
+      if (name) document.getElementById("playerName").value = name;
+      if (id) document.getElementById("accountId").value = id;
+    }
+
+    function showNotice(msg) {
+      document.getElementById("notice").textContent = msg;
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = "コピー済";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      } catch (e) {
+        showNotice("コピーに失敗しました");
+      }
+    }
+
+    async function joinMatch() {
+      const name = document.getElementById("playerName").value.trim();
+      const id = document.getElementById("accountId").value.trim() || "未設定";
+      if (!name) {
+        showNotice("プレイヤー名を入力してください");
+        return;
+      }
+      saveInputs();
+      showNotice("");
+      const res = await fetch(`/join/${encodeURIComponent(name)}?account_id=${encodeURIComponent(id)}`);
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    async function leaveMatch() {
+      const name = document.getElementById("playerName").value.trim();
+      if (!name) {
+        showNotice("プレイヤー名を入力してください");
+        return;
+      }
+      const res = await fetch(`/leave/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      showNotice(data.message || "");
+      renderAll(data);
+    }
+
+    async function startNow() {
+      const res = await fetch("/start");
+      const data = await res.json();
+      showNotice(data.message || "");
+      renderAll(data);
+    }
+
+    async function toggleReady(name) {
+      const res = await fetch(`/ready/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    async function toggleVolunteer(name) {
+      const res = await fetch(`/volunteer/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    async function ringHorn() {
+      const name = document.getElementById("playerName").value.trim() || "誰か";
+      const res = await fetch(`/horn/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      if (data.status === "COOLDOWN") {
+        showNotice(data.message);
+      } else {
+        showNotice("クラクションを鳴らしました！");
+      }
+      renderAll(data);
+    }
+
+    async function voteMode(mode) {
+      const name = document.getElementById("playerName").value.trim();
+      if (!name) {
+        showNotice("投票するにはプレイヤー名を入力してください");
+        return;
+      }
+      saveInputs();
+      const res = await fetch(`/vote/${encodeURIComponent(name)}?mode=${encodeURIComponent(mode)}`);
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    async function decideMode() {
+      const res = await fetch("/decide_mode");
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    async function sendQuickMessage(text) {
+      const name = document.getElementById("playerName").value.trim() || "匿名";
+      saveInputs();
+      const res = await fetch(`/send/${encodeURIComponent(name)}?text=${encodeURIComponent(text)}`);
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    function renderAll(data) {
+      // クラクション再生判定
+      if (data.last_horn_at && data.last_horn_at > prevHornAt) {
+        if (prevHornAt !== 0) {
+          playHornSound();
+          showNotice(`📢 ${data.last_horn_by} がクラクションを鳴らしました！`);
+        }
+        prevHornAt = data.last_horn_at;
+      }
+
+      // 最終マッチング時刻
+      document.getElementById("lastMatch").textContent =
+        `最終マッチング: ${formatRelativeTime(data.last_matched_at)}`;
+
+      // 待機列表示
+      const resultEl = document.getElementById("result");
+      const count = data.waiting_count ?? (data.members ? data.members.length : 0);
+      const maxP = data.max_players || 4;
+      let html = `<div>現在の待機人数: <strong>${count} / ${maxP}</strong></div>`;
+      if (data.members && data.members.length > 0) {
+        html += `<ul class="member-list">`;
+        data.members.forEach(m => {
+          const safeName = escapeHtml(m.name);
+          const safeId = escapeHtml(m.account_id);
+          const readyClass = m.ready ? "btn-small active" : "btn-small";
+          const readyLabel = m.ready ? "OK" : "準備";
+          const volClass = m.volunteer ? "btn-small leader-active" : "btn-small";
+          const volLabel = m.volunteer ? "👑立候補中" : "リーダー立候補";
+          html += `<li>
+            <strong>${safeName}</strong>
+            <span class="id-badge">[${safeId}]</span>
+            <button class="btn-copy" onclick="copyText('${safeId}', this)">コピー</button>
+            <span class="time-badge">${formatRelativeTime(m.joined_at)}</span>
+            <button class="${readyClass}" onclick="toggleReady('${safeName}')">${readyLabel}</button>
+            <button class="${volClass}" onclick="toggleVolunteer('${safeName}')">${volLabel}</button>
+          </li>`;
+        });
+        html += `</ul>`;
+      } else {
+        html += `<div style="color:#90a4ae; font-size:13px; margin-top:6px;">現在待機メンバーはいません。</div>`;
+      }
+      resultEl.innerHTML = html;
+
+      // 過去履歴（ID非公開）
+      const histEl = document.getElementById("historyList");
+      if (data.match_history && data.match_history.length > 0) {
+        histEl.innerHTML = data.match_history
+          .map(h => `<li>${formatClock(h.time)}（${formatRelativeTime(h.time)}）— <strong>${h.count}人分隊</strong></li>`)
+          .join("");
+      } else {
+        histEl.innerHTML = `<li>まだ履歴はありません</li>`;
+      }
+
+      // 最新のマッチング成立結果 + モード投票
+      const matchCard = document.getElementById("matchCard");
+      const matchArea = document.getElementById("matchResultArea");
+      const cm = data.current_match;
+      if (cm) {
+        if (prevMatchId !== null && cm.id !== prevMatchId) {
+          playMatchSound();
+        }
+        prevMatchId = cm.id;
+        matchCard.classList.add("matched-card");
+
+        const myName = document.getElementById("playerName").value.trim();
+        const myVote = cm.votes ? cm.votes[myName] : null;
+        const modes = data.game_modes || ["ブレイクスルー", "コンクエスト", "ラッシュ"];
+        const voteCounts = {};
+        modes.forEach(md => voteCounts[md] = 0);
+        if (cm.votes) {
+          Object.values(cm.votes).forEach(v => {
+            if (voteCounts[v] !== undefined) voteCounts[v]++;
+          });
+        }
+
+        let mHtml = `<div style="color:#69f0ae; font-weight:bold; margin-bottom:8px;">${escapeHtml(cm.message)}</div>`;
+        mHtml += `<div style="font-size:13px; color:#b0bec5; margin-bottom:6px;">成立時刻: ${formatClock(cm.matched_at)}（リーダー決定: ${escapeHtml(cm.leader_reason)}）</div>`;
+        mHtml += `<ul class="member-list">`;
+        cm.members.forEach(m => {
+          const safeName = escapeHtml(m.name);
+          const safeId = escapeHtml(m.account_id);
+          const isLeader = m.name === cm.leader;
+          mHtml += `<li>
+            <strong>${safeName}</strong>
+            ${isLeader ? `<span class="leader-badge">👑 リーダー</span>` : ""}
+            <span class="id-badge">[${safeId}]</span>
+            <button class="btn-copy" onclick="copyText('${safeId}', this)">コピー</button>
+          </li>`;
+        });
+        mHtml += `</ul>`;
+
+        mHtml += `<div style="margin-top:14px; font-size:13px; color:#b0bec5; font-weight:bold;">モード多数決</div>`;
+        mHtml += `<div class="vote-grid">`;
+        modes.forEach(md => {
+          const sel = myVote === md ? "btn-vote selected" : "btn-vote";
+          mHtml += `<button class="${sel}" onclick="voteMode('${escapeHtml(md)}')">${escapeHtml(md)} (${voteCounts[md]})</button>`;
+        });
+        mHtml += `</div>`;
+        mHtml += `<button class="btn-decide" onclick="decideMode()">投票を締め切ってモード決定</button>`;
+
+        if (cm.decided_mode) {
+          mHtml += `<div class="decided-box">🎮 決定モード: ${escapeHtml(cm.decided_mode.mode)}（${escapeHtml(cm.decided_mode.reason)}）</div>`;
+        }
+        matchArea.innerHTML = mHtml;
+      } else {
+        matchCard.classList.remove("matched-card");
+      }
+
+      // チャットログ
+      const chatEl = document.getElementById("chatLog");
+      const lastCommentEl = document.getElementById("lastComment");
+      if (data.messages && data.messages.length > 0) {
+        chatEl.innerHTML = data.messages.map(m =>
+          `<div><span class="chat-name">${escapeHtml(m.name)}</span>: ${escapeHtml(m.text)}<span class="chat-time">${formatClock(m.sent_at)}</span></div>`
+        ).join("");
+        const lastMsg = data.messages[data.messages.length - 1];
+        lastCommentEl.textContent = `最終コメント: ${formatRelativeTime(lastMsg.sent_at)}`;
+      } else {
+        chatEl.textContent = "まだメッセージはありません";
+        lastCommentEl.textContent = "最終コメント: まだありません";
+      }
+    }
+
+    async function poll() {
+      try {
+        const res = await fetch("/status");
+        const data = await res.json();
+        renderAll(data);
+      } catch (e) {}
+    }
+
+    loadInputs();
+    poll();
+    setInterval(poll, 3000);
+  </script>
+</body>
+</html>
